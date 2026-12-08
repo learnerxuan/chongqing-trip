@@ -13,17 +13,21 @@ const state = {
   userLocationMarker: null,
   activeTileLayer: null,
   activeTileType: 'street',
-  mobileView: 'list' // 'list' or 'map'
+  mobileView: 'list', // list, map, nearby
+  nearbyOrigin: 'hotel',
+  nearbyFilter: 'all',
+  userCoords: null,
+  nearbyAttempted: false
 };
 
 const DAY_THEMES = {
   1: '解放碑 · 火锅 · 三样子',
   2: '山城巷 · 十八梯 · 饭江湖',
-  3: '大礼堂 · 三峡博 · 燥烧烤',
+  3: '大礼堂 · 三峡博 · 观音桥',
   4: '仙女山滑雪 (东195km)',
   5: '雾凇雪原 · 肥肠鸡',
-  6: '李子坝 · 磁器口 · 毛血旺',
-  7: '长江索道 · 黄桷垭老街',
+  6: '动物园 · 杨家坪 · 李子坝',
+  7: '长江索道 · 龙门浩 · 南滨路',
   8: '朝天门 · 来福士 · 送机'
 };
 
@@ -31,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMap();
   setupRibbonTabs();
   setupControls();
+  setupNearby();
   renderDay(1);
 });
 
@@ -137,6 +142,25 @@ function renderDay(day) {
   } else {
     renderSingleDay(parseInt(day, 10));
   }
+  if (state.mobileView === 'nearby') renderNearby();
+}
+
+function distanceKm(a, b) {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLng = (b.lng - a.lng) * rad;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
+
+function formatDistance(km) {
+  return km < 1 ? `${Math.round(km * 1000 / 10) * 10} 米` : `${km.toFixed(1)} 公里`;
+}
+
+function previousSameDay(stop) {
+  const index = ITINERARY_STOPS.findIndex(s => s.id === stop.id);
+  const previous = ITINERARY_STOPS[index - 1];
+  return previous?.day === stop.day ? previous : null;
 }
 
 function renderSingleDay(dayNumber) {
@@ -187,7 +211,7 @@ function renderSingleDay(dayNumber) {
 
       const pillIcon = L.divIcon({
         className: 'route-pill-div-icon',
-        html: `<div class="map-route-distance-pill">${from.next_transit} · ${from.next_distance}</div>`,
+        html: `<div class="map-route-distance-pill">直线 ${formatDistance(distanceKm(from, to))} · ${from.next_transit}</div>`,
         iconSize: [120, 24],
         iconAnchor: [60, 12]
       });
@@ -226,7 +250,7 @@ function renderAllDaysView() {
 
   const container = document.getElementById('sidebarDaySummary');
   container.innerHTML = `
-    <div class="day-meta-tag">8-DAY REGIONAL OVERVIEW</div>
+    <div class="day-meta-tag">8 天行程总览</div>
     <div class="day-headline">重庆全域空间大格局与行车走廊</div>
     <div class="day-stats-row">
       <span class="stat-chip distance">全行程 ${ITINERARY_STOPS.length} 大精选站点</span>
@@ -264,12 +288,12 @@ function renderAllDaysView() {
   hud.innerHTML = `
     <div class="hud-header">
       <span>重庆全域空间矩阵</span>
-      <span style="font-size:0.7rem; color:#71717a;">8天7晚 · 26站</span>
+      <span style="font-size:0.7rem; color:#71717a;">8天7晚 · ${ITINERARY_STOPS.length}站</span>
     </div>
-    <div class="hud-item"><span>主城半岛核心 (Days 1,2,6,7,8)</span><span class="hud-item-val">0.3 - 15 km</span></div>
-    <div class="hud-item"><span>母城文博历史圈 (Day 3)</span><span class="hud-item-val">3.5 km (车程10m)</span></div>
-    <div class="hud-item"><span>东南仙女山雪场 (Days 4-5)</span><span class="hud-item-val">195 km (车程3.5h)</span></div>
-    <div class="hud-item"><span>江北机场 T3 接送机</span><span class="hud-item-val">27 km (滴滴45m)</span></div>
+    <div class="hud-item"><span>渝中与江北</span><span class="hud-item-val">第1–3天</span></div>
+    <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第4–5天</span></div>
+    <div class="hud-item"><span>动物园、李子坝与南岸</span><span class="hud-item-val">第6–7天</span></div>
+    <div class="hud-item"><span>返程机场</span><span class="hud-item-val">第8天</span></div>
   `;
 }
 
@@ -392,9 +416,10 @@ function renderSidebarStops(stops) {
     card.className = `stop-entry-card ${state.selectedStopId === stop.id ? 'active' : ''}`;
     card.id = `card-stop-${stop.id}`;
 
+    const previous = previousSameDay(stop);
     card.innerHTML = `
       <div class="entry-photo">
-        <img src="${stop.image}" alt="${stop.title}" loading="lazy" onerror="this.src='images/stop_01.jpg'">
+        ${stop.image ? `<img src="${stop.image}" alt="${stop.title}" loading="lazy">` : `<div class="entry-photo-empty">${stop.title}</div>`}
         <div class="photo-badge-number">${String(stop.page).padStart(2, '0')}</div>
         <div class="photo-badge-category">${stop.category_label.split('/')[0].trim()}</div>
       </div>
@@ -404,16 +429,16 @@ function renderSidebarStops(stops) {
         <div class="entry-title-en">${stop.title_en}</div>
 
         <!-- Permanent Hotel Distance Badge on Stop Card -->
-        <div class="entry-hotel-dist-pill" title="此站点与大本营酒店的实测距离与往返方案">
+        <div class="entry-hotel-dist-pill" title="此站点与大本营酒店的距离及建议交通方式">
           <div class="dist-pill-left">
-            <span class="dist-icon">🏨</span>
-            <span class="dist-tag">距大本营:</span>
-            <span class="dist-km">${stop.hotel_distance || '商圈核心'}</span>
+            <span class="dist-tag">距酒店直线</span>
+            <span class="dist-km">${formatDistance(distanceKm(CONFIRMED_HOTEL, stop))}</span>
           </div>
           <div class="dist-pill-right">
             <span class="dist-mode">${stop.hotel_transit || '交通便捷'}</span>
           </div>
         </div>
+        <div class="entry-previous-distance">${previous ? `上一站 ${previous.title} · 直线 ${formatDistance(distanceKm(previous, stop))}` : '当天第一站'}</div>
 
         <div class="entry-section-snippet">
           <strong>看什么:</strong> ${stop.see}
@@ -424,7 +449,7 @@ function renderSidebarStops(stops) {
         <div class="entry-footer">
           <span>海拔 ${stop.elevation.split('·')[0]}</span>
           <div style="display:flex; gap:8px; align-items:center;">
-            <button class="card-map-jump-btn" type="button" title="在地图上查看此站点" style="background:#f4f4f5; border:1px solid #d4d4d8; border-radius:12px; padding:3px 9px; font-size:0.74rem; font-weight:700; color:#27272a; cursor:pointer;">🗺️ 地图</button>
+            <button class="card-map-jump-btn" type="button" title="在地图上查看此站点">地图</button>
             <span class="link-cta">详情 ➔</span>
           </div>
         </div>
@@ -455,7 +480,7 @@ function renderSidebarStops(stops) {
       const transitEl = document.createElement('div');
       transitEl.className = 'transit-spine';
       transitEl.innerHTML = `
-        <span class="transit-spine-pill">↓ ${stop.next_transit} (${stop.next_distance})</span>
+        <span class="transit-spine-pill">下一站 · ${stop.next_transit} · 直线 ${formatDistance(distanceKm(stop, stops[index + 1]))}</span>
       `;
       item.appendChild(transitEl);
     }
@@ -515,7 +540,7 @@ function selectStop(stopId) {
       const midLng = (hotelCoords[1] + stopCoords[1]) / 2;
       const rayPill = L.divIcon({
         className: 'hotel-ray-pill-div',
-        html: `<div class="hotel-distance-ray-pill">🏨 距大本营: ${stop.hotel_distance || ''}</div>`,
+        html: `<div class="hotel-distance-ray-pill">距酒店 · 直线 ${formatDistance(distanceKm(CONFIRMED_HOTEL, stop))}</div>`,
         iconSize: [140, 26],
         iconAnchor: [70, 13]
       });
@@ -548,7 +573,10 @@ function openDrawer(stop) {
     scrollBody.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
 
-  document.getElementById('drawerImg').src = stop.image;
+  const drawerImg = document.getElementById('drawerImg');
+  if (stop.image) drawerImg.src = stop.image;
+  else drawerImg.removeAttribute('src');
+  drawerImg.style.display = stop.image ? '' : 'none';
   document.getElementById('drawerPageBadge').innerText = `站点 ${String(stop.page).padStart(2, '0')}/${ITINERARY_STOPS.length} · Day ${stop.day}`;
   document.getElementById('drawerDayCategoryBadge').innerText = stop.category_label.split('/')[0].trim();
   document.getElementById('drawerTitle').innerText = stop.title;
@@ -561,9 +589,13 @@ function openDrawer(stop) {
   const distValEl = document.getElementById('drawerHotelDistVal');
   const transitValEl = document.getElementById('drawerHotelTransitVal');
   const noteValEl = document.getElementById('drawerHotelNoteVal');
-  if (distValEl) distValEl.innerText = stop.hotel_distance || '商圈核心';
+  if (distValEl) distValEl.innerText = `直线 ${formatDistance(distanceKm(CONFIRMED_HOTEL, stop))}`;
   if (transitValEl) transitValEl.innerText = stop.hotel_transit || '便捷可达';
   if (noteValEl) noteValEl.innerText = stop.hotel_transit_note || '距大本营扬际·创汇酒店交通便利';
+
+  const previous = previousSameDay(stop);
+  document.getElementById('drawerPreviousRoute').innerText = previous ? `${previous.title} → ${stop.title}` : '当天第一站';
+  document.getElementById('drawerPreviousDistance').innerText = previous ? `直线 ${formatDistance(distanceKm(previous, stop))} · ${previous.next_transit || '以实时导航为准'}` : '从酒店或当晚住宿地出发；请以实时导航为准';
 
   const drawerHotelClick = document.getElementById('drawerHotelAddrClick');
   if (drawerHotelClick) {
@@ -583,7 +615,24 @@ function openDrawer(stop) {
   const formatLinks = (text) => text.replace(/(https?:\/\/[^\s\)\'\"，]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#e11d48;text-decoration:underline;font-weight:700;word-break:break-all;">$1</a>');
   document.getElementById('drawerTransportVal').innerHTML = formatLinks(stop.transport);
   document.getElementById('drawerMomTipsVal').innerHTML = formatLinks(stop.mom_tips);
-  document.getElementById('drawerCreditVal').innerText = stop.credit;
+  const creditEl = document.getElementById('drawerCreditVal');
+  creditEl.textContent = stop.credit;
+  if (stop.photo_source_url) {
+    const source = document.createElement('a');
+    source.href = stop.photo_source_url;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = ' · 照片来源';
+    creditEl.append(source);
+  }
+  if (stop.photo_license_url) {
+    const license = document.createElement('a');
+    license.href = stop.photo_license_url;
+    license.target = '_blank';
+    license.rel = 'noopener noreferrer';
+    license.textContent = ' · 授权许可';
+    creditEl.append(license);
+  }
 
   // Copy POI for Taxi/Didi
   const copyBtn = document.getElementById('btnCopyDidi');
@@ -773,6 +822,7 @@ function setupControls() {
   });
 
   document.getElementById('btnOpenDistanceModal')?.addEventListener('click', () => {
+    renderDistanceSummary();
     document.getElementById('distanceModal').classList.add('visible');
   });
 
@@ -806,10 +856,12 @@ function initMobileView() {
 
   const tabList = document.getElementById('tabMobileList');
   const tabMap = document.getElementById('tabMobileMap');
+  const tabNearby = document.getElementById('tabMobileNearby');
   const floatBtn = document.getElementById('btnFloatingViewSwitch');
 
   tabList?.addEventListener('click', () => switchMobileView('list'));
   tabMap?.addEventListener('click', () => switchMobileView('map'));
+  tabNearby?.addEventListener('click', () => switchMobileView('nearby'));
   floatBtn?.addEventListener('click', () => {
     switchMobileView(state.mobileView === 'list' ? 'map' : 'list');
   });
@@ -819,31 +871,157 @@ function switchMobileView(mode) {
   state.mobileView = mode;
   const tabList = document.getElementById('tabMobileList');
   const tabMap = document.getElementById('tabMobileMap');
+  const tabNearby = document.getElementById('tabMobileNearby');
   const floatIcon = document.getElementById('floatingPillIcon');
   const floatText = document.getElementById('floatingPillText');
 
+  document.body.classList.remove('mobile-view-list', 'mobile-view-map', 'mobile-view-nearby');
+  document.body.classList.add(`mobile-view-${mode}`);
+  tabList?.classList.toggle('active', mode === 'list');
+  tabMap?.classList.toggle('active', mode === 'map');
+  tabNearby?.classList.toggle('active', mode === 'nearby');
+  document.getElementById('btnDesktopNearby')?.classList.toggle('active', mode === 'nearby');
   if (mode === 'map') {
-    document.body.classList.remove('mobile-view-list');
-    document.body.classList.add('mobile-view-map');
-    tabList?.classList.remove('active');
-    tabMap?.classList.add('active');
-    if (floatIcon) floatIcon.innerText = '📋';
-    if (floatText) floatText.innerText = '看行程卡片';
+    if (floatIcon) floatIcon.innerText = '';
+    if (floatText) floatText.innerText = '看行程';
 
     // Invalidate map size so Leaflet renders full screen properly
     setTimeout(() => {
       if (state.map) {
         state.map.invalidateSize();
+        const visibleStops = state.currentDay === 'all' ? ITINERARY_STOPS : ITINERARY_STOPS.filter(s => s.day === state.currentDay);
+        if (visibleStops.length > 1) {
+          const coords = visibleStops.map(s => [s.lat, s.lng]);
+          if (state.currentDay !== 'all') coords.push([CONFIRMED_HOTEL.lat, CONFIRMED_HOTEL.lng]);
+          state.map.fitBounds(L.latLngBounds(coords), { padding: [35, 35], maxZoom: 15 });
+        }
       }
     }, 150);
+  } else if (mode === 'nearby') {
+    if (floatIcon) floatIcon.innerText = '';
+    if (floatText) floatText.innerText = '看行程';
+    renderNearby();
+    if (!state.nearbyAttempted && navigator.geolocation) {
+      state.nearbyAttempted = true;
+      navigator.geolocation.getCurrentPosition(pos => {
+        state.userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        state.nearbyOrigin = 'gps';
+        renderNearby();
+      }, () => showToast('未取得定位，已显示酒店附近；也可选择行程站点'), { enableHighAccuracy: true, timeout: 10000 });
+    }
   } else {
-    document.body.classList.remove('mobile-view-map');
-    document.body.classList.add('mobile-view-list');
-    tabList?.classList.add('active');
-    tabMap?.classList.remove('active');
-    if (floatIcon) floatIcon.innerText = '🗺️';
-    if (floatText) floatText.innerText = '看路线地图';
+    if (floatIcon) floatIcon.innerText = '';
+    if (floatText) floatText.innerText = '看地图';
   }
+}
+
+function setupNearby() {
+  document.getElementById('btnDesktopNearby')?.addEventListener('click', () => switchMobileView(state.mobileView === 'nearby' ? 'list' : 'nearby'));
+  document.getElementById('btnNearbyHotel')?.addEventListener('click', () => {
+    state.nearbyOrigin = 'hotel';
+    renderNearby();
+  });
+  document.getElementById('btnNearbySelected')?.addEventListener('click', () => {
+    if (!state.selectedStopId) {
+      showToast('请先在行程中选择一个站点');
+      return;
+    }
+    state.nearbyOrigin = 'selected';
+    renderNearby();
+  });
+  document.getElementById('btnNearbyLocate')?.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      showToast('此浏览器不支持定位，请用选中站点或酒店位置');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(pos => {
+      state.userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      state.nearbyOrigin = 'gps';
+      renderNearby();
+    }, () => showToast('定位不可用，请用选中站点或酒店位置'), { enableHighAccuracy: true, timeout: 10000 });
+  });
+  document.querySelectorAll('[data-nearby-filter]').forEach(button => button.addEventListener('click', () => {
+    state.nearbyFilter = button.dataset.nearbyFilter;
+    renderNearby();
+  }));
+}
+
+function renderNearby() {
+  const selected = ITINERARY_STOPS.find(s => s.id === state.selectedStopId);
+  const origin = state.nearbyOrigin === 'gps' && state.userCoords ? state.userCoords
+    : state.nearbyOrigin === 'selected' && selected ? selected : CONFIRMED_HOTEL;
+  const originName = state.nearbyOrigin === 'gps' && state.userCoords ? '当前位置'
+    : state.nearbyOrigin === 'selected' && selected ? selected.title : '大本营酒店';
+  document.getElementById('nearbyOrigin').innerText = `以${originName}为中心 · 只显示约 5 公里内的已收录地点`;
+  document.querySelectorAll('[data-nearby-filter]').forEach(btn => btn.classList.toggle('active', btn.dataset.nearbyFilter === state.nearbyFilter));
+  document.getElementById('btnNearbyHotel')?.classList.toggle('active', state.nearbyOrigin === 'hotel');
+  document.getElementById('btnNearbySelected')?.classList.toggle('active', state.nearbyOrigin === 'selected');
+  document.getElementById('btnNearbyLocate')?.classList.toggle('active', state.nearbyOrigin === 'gps');
+  const points = [
+    ...ITINERARY_STOPS.map(s => ({ ...s, planned: true })),
+    ...(typeof NEARBY_EXTRAS === 'undefined' ? [] : NEARBY_EXTRAS.map(s => ({ ...s, planned: false })))
+  ];
+  const results = points.map(point => ({ point, distance: distanceKm(origin, point) }))
+    .filter(({ point, distance }) => distance >= 0.08 && distance <= 5 && (state.nearbyFilter === 'all' || (state.nearbyFilter === 'food' ? point.category === 'food' : point.category !== 'food')))
+    .sort((a, b) => a.distance - b.distance).slice(0, 12);
+  const container = document.getElementById('nearbyResults');
+  container.replaceChildren();
+  if (!results.length) {
+    container.innerHTML = '<p class="nearby-empty">5 公里内没有已收录的这一类地点。可以换一个分类或选择其他中心点。</p>';
+    return;
+  }
+  results.forEach(({ point, distance }) => {
+    const card = document.createElement('article');
+    card.className = 'nearby-card';
+    const type = point.category === 'food' ? '美食' : '景点';
+    card.innerHTML = `<div class="nearby-card-top"><span>${type} · ${point.planned ? '行程内' : '备选'}</span><strong>直线 ${formatDistance(distance)}</strong></div><h3></h3><p></p><div class="nearby-card-actions"></div>`;
+    card.querySelector('h3').textContent = point.title;
+    card.querySelector('p').textContent = point.note || (point.planned ? `${point.date} 行程站点 · ${point.time}` : '可作为临时替代地点');
+    const actions = card.querySelector('.nearby-card-actions');
+    const nav = document.createElement('a');
+    nav.textContent = '打开地图搜索';
+    nav.href = `https://uri.amap.com/search?keyword=${encodeURIComponent(point.didi_dest || point.title)}`;
+    nav.target = '_blank';
+    nav.rel = 'noopener noreferrer';
+    actions.appendChild(nav);
+    if (point.planned) {
+      const detail = document.createElement('button');
+      detail.type = 'button';
+      detail.textContent = '查看详情';
+      detail.addEventListener('click', () => {
+        if (state.currentDay !== point.day && state.currentDay !== 'all') renderDay(point.day);
+        selectStop(point.id);
+      });
+      actions.appendChild(detail);
+    }
+    container.appendChild(card);
+  });
+}
+
+function renderDistanceSummary() {
+  const container = document.getElementById('distanceSummary');
+  if (!container) return;
+  container.replaceChildren();
+  DAYS_METADATA.forEach(day => {
+    const stops = ITINERARY_STOPS.filter(stop => stop.day === day.day);
+    const section = document.createElement('section');
+    section.className = 'distance-day';
+    const heading = document.createElement('h3');
+    heading.textContent = `第 ${day.day} 天 · ${day.date}`;
+    section.appendChild(heading);
+    stops.slice(1).forEach((stop, index) => {
+      const previous = stops[index];
+      const row = document.createElement('div');
+      row.className = 'distance-row';
+      const route = document.createElement('span');
+      route.textContent = `${previous.title} → ${stop.title}`;
+      const distance = document.createElement('strong');
+      distance.textContent = `直线 ${formatDistance(distanceKm(previous, stop))}`;
+      row.append(route, distance);
+      section.appendChild(row);
+    });
+    container.appendChild(section);
+  });
 }
 
 function locateUser() {
@@ -858,6 +1036,7 @@ function locateUser() {
     pos => {
       const lat = pos.coords.latitude;
       const lng = pos.coords.longitude;
+      state.userCoords = { lat, lng };
 
       if (state.userLocationMarker) {
         state.map.removeLayer(state.userLocationMarker);

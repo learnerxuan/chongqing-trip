@@ -1,9 +1,9 @@
 /**
  * Chongqing Trip PWA - Offline Cache Service Worker
- * Ensures the travel guide and all 19 attraction photos work completely offline in China!
+ * Caches the guide and its local photos for repeat visits.
  */
 
-const CACHE_NAME = 'chongqing-trip-v16';
+const CACHE_NAME = 'chongqing-trip-v19';
 
 const STATIC_ASSETS = [
   './',
@@ -47,7 +47,11 @@ const STATIC_ASSETS = [
   './images/stop_fanjianghu.jpg',
   './images/stop_feichangji.jpg',
   './images/stop_zaoshaokao.jpg',
-  './images/stop_huangjueya.jpg'
+  './images/stop_huangjueya.jpg',
+  './images/stop_guanyinqiao.jpg',
+  './images/stop_chongqing_zoo.jpg',
+  './images/stop_yangjiaping.jpg',
+  './images/stop_liziba_park.jpg'
 ];
 
 self.addEventListener('install', event => {
