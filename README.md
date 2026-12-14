@@ -1,6 +1,6 @@
 # 重庆山城之旅
 
-2026 年 12 月 21–28 日的家庭旅行地图。当前行程共 26 站，按片区安排；第 3 天加入观音桥，第 6 天沿轨道交通 2 号线安排动物园、杨家坪午餐、李子坝观景、公园与附近晚餐，第 7 天留在南岸江边。磁器口与黄桷垭老街从主行程移到「附近」备选。
+2026 年 12 月 21–28 日的家庭旅行地图。当前行程共 26 站，按片区安排；第 3 天上午先看李子坝，再沿 2 号线前往人民大礼堂与三峡博物馆，傍晚去观音桥。第 6 天上午游动物园，中午在杨家坪休息，下午参观谢家湾的建川博物馆并吃晚饭。第 7 天留在南岸江边。磁器口与黄桷垭老街从主行程移到「附近」备选。
 
 ## 本地预览
 
@@ -21,7 +21,7 @@ python -m http.server 8080
 
 ## 出发前核对
 
-武隆山上住宿、滑雪开放情况、餐厅营业与返程航班时间仍需按实际预订确认。现有交通时间只是规划参考，出行当天以导航为准。
+武隆山上住宿、滑雪开放情况、餐厅营业与返程航班时间仍需按实际预订确认。李子坝站改造预计 2026 年 12 月 30 日完工，出入口以现场指示为准。[建川博物馆官网票务](https://www.jc-museum.cn/chongqing/ticket/)列出的常规开放时间为 09:00–17:30（17:00 停止入馆），标准门票 50 元；60–64 岁 30 元，65 岁及以上凭身份证免票。可现场或线上购票，优惠票须现场购买；临时安排请临行前向馆方核实。现有交通时间只是规划参考，出行当天以导航为准。
 
 ## 文件
 
@@ -39,4 +39,4 @@ python -m http.server 8080
 - 观音桥：[Fxqf，观音桥](https://commons.wikimedia.org/wiki/File:%E8%A7%82%E9%9F%B3%E6%A1%A5.jpg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 - 重庆动物园熊猫：[Jpbowen，Giant panda, Chongqing Zoo, China](https://commons.wikimedia.org/wiki/File:Giant_panda,_Chongqing_Zoo,_China.JPG)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 - 杨家坪：[山城崽儿，杨家坪步行街](https://commons.wikimedia.org/wiki/File:%E6%9D%A8%E5%AE%B6%E5%9D%AA%E6%AD%A5%E8%A1%8C%E8%A1%97_-_panoramio.jpg)，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。
-- 李子坝公园：[MNXANL，Liziba Memorial Park](https://commons.wikimedia.org/wiki/File:201908_Liziba_Memorial_Park_of_Anti-Japanese_War.jpg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+- 重庆建川博物馆：[Xiumuzidiao，重庆建川博物馆](https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E5%BB%BA%E5%B7%9D%E5%8D%9A%E7%89%A9%E9%A6%86.jpg)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。

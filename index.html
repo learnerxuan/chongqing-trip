@@ -23,8 +23,8 @@
   <meta name="apple-mobile-web-app-title" content="重庆旅游地图">
 
   <script>
-    // Force cache invalidation to ensure user sees Day 08 horizontal scroll fix
-    const APP_BUILD_VER = '20261208_day6_photos_v1';
+    // Refresh cached itinerary assets after route updates.
+    const APP_BUILD_VER = '20261214_day3_day6_route_v1';
     if (localStorage.getItem('cq_trip_build') !== APP_BUILD_VER) {
       localStorage.setItem('cq_trip_build', APP_BUILD_VER);
       if ('caches' in window) {
@@ -360,6 +360,7 @@
       <div class="modal-sheet-content care-guide">
         <p>山城巷、十八梯、龙门浩和下浩里有坡道或台阶。根据长辈体力随时缩短路线，不把“走完全程”当目标。</p>
         <p>重庆动物园留半天，优先看熊猫馆；园内有坡，周六可能较拥挤。</p>
+        <p>第3天李子坝站改造可能影响出入口，按现场指示去观景平台；第6天建川博物馆09:00–17:30开放，17:00停止入馆，出发前核对临时公告。</p>
         <p>仙女山住宿与雪场开放情况在出发前确认。雪地活动按当天条件和个人体力决定。</p>
         <p>长江索道、博物馆、餐馆的开放与预约要求可能变化，出行前核对官方信息。</p>
         <p>返程日先处理酒店退房与行李，再去朝天门；机场出发时间按实际航班倒推。</p>

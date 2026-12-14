@@ -23,10 +23,10 @@ const state = {
 const DAY_THEMES = {
   1: '解放碑 · 火锅 · 三样子',
   2: '山城巷 · 十八梯 · 饭江湖',
-  3: '大礼堂 · 三峡博 · 观音桥',
+  3: '李子坝 · 大礼堂 · 观音桥',
   4: '仙女山滑雪 (东195km)',
   5: '雾凇雪原 · 肥肠鸡',
-  6: '动物园 · 杨家坪 · 李子坝',
+  6: '动物园 · 杨家坪 · 建川',
   7: '长江索道 · 龙门浩 · 南滨路',
   8: '朝天门 · 来福士 · 送机'
 };
@@ -292,7 +292,7 @@ function renderAllDaysView() {
     </div>
     <div class="hud-item"><span>渝中与江北</span><span class="hud-item-val">第1–3天</span></div>
     <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第4–5天</span></div>
-    <div class="hud-item"><span>动物园、李子坝与南岸</span><span class="hud-item-val">第6–7天</span></div>
+    <div class="hud-item"><span>动物园、建川与南岸</span><span class="hud-item-val">第6–7天</span></div>
     <div class="hud-item"><span>返程机场</span><span class="hud-item-val">第8天</span></div>
   `;
 }
