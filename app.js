@@ -27,7 +27,7 @@ const DAY_THEMES = {
   4: '动物园 · 杨家坪 · 建川',
   5: '直通车 · 游客中心住宿',
   6: '全天玩雪 · 新华酒店',
-  7: '大草原 · 晚间返程',
+  7: '大草原 · 17:00 大巴',
   8: '朝天门 · 来福士 · 送机'
 };
 
@@ -983,7 +983,7 @@ function renderNearby() {
     const card = document.createElement('article');
     card.className = 'nearby-card';
     const type = point.category === 'food' ? '美食' : '景点';
-    const label = showingRail ? (point.tripStation ? '火车站 · 本次高铁' : '火车站') : type + (point.planned ? ' · 行程内' : ' · 备选');
+    const label = showingRail ? '火车站' : type + (point.planned ? ' · 行程内' : ' · 备选');
     card.innerHTML = `<div class="nearby-card-top"><span>${label}</span><strong>直线 ${formatDistance(distance)}</strong></div><h3></h3><p></p><div class="nearby-card-actions"></div>`;
     card.querySelector('h3').textContent = point.title;
     card.querySelector('p').textContent = point.note || (point.planned ? `${point.date} 行程站点 · ${point.time}` : '可作为临时替代地点');

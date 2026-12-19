@@ -91,7 +91,7 @@ const CONFIRMED_HOTEL = {
     "📍 绝佳黄金位置：位于解放碑CBD中心中华路1号，步行至解放碑纪念碑仅约 350 米，八一好吃街仅约 250 米。",
     "🚇 双轻轨无缝出行：附近有地铁 1 号线 / 2 号线【较场口站 10A 出口】，2号线可直达李子坝单轨与曾家岩大礼堂！",
     "🚶 十八梯就在门口：从酒店步行至十八梯上半城较场口入口仅约 200 米，下楼即可顺坡漫步老街。",
-    "🧭 按片区游览：12/23 酒店上车跟团去大足，12/25 解放碑坐直通车去仙女山，12/27 从武隆南站回重庆。",
+    "🧭 按片区游览：12/23 酒店上车跟团去大足，12/25 解放碑坐直通车去仙女山，12/27 从仙女山镇游客中心乘 17:00 直通车回解放碑。",
     "🧳 7晚连住大本营优势：中间去武隆仙女山滑雪度假时，大件行李箱可安心留在房间或寄存前台，全家轻装带双肩包去雪山！",
     "🚕 晚上从洪崖洞、观音桥或南滨路返回酒店，可输入“创汇首座”作打车目的地。"
   ]
@@ -578,7 +578,7 @@ const ITINERARY_STOPS = [
     "next_mode": "drive",
     "didi_dest": "仙女山国家森林公园",
     "credit": "实拍来源：武隆旅游官网 · 参考照片",
-    "hotel_transit": "高铁至武隆南，再转景区车或打车",
+    "hotel_transit": "解放碑直通车到游客中心，再换车上山",
     "hotel_transit_note": "从游客中心一带上山，晚上入住新华酒店"
   },
   {
@@ -614,7 +614,7 @@ const ITINERARY_STOPS = [
     "day": 7,
     "date": "12/27",
     "weekday": "周日 · Sunday",
-    "time": "09:00–15:30",
+    "time": "09:00–14:30",
     "title": "仙女山大草原 · 林间散步与观景",
     "title_en": "Fairy Mountain Grassland and Forest Views",
     "category": "scenic",
@@ -626,13 +626,13 @@ const ITINERARY_STOPS = [
     "see": "早餐退房后，选大草原观景和一段短的林间步道。体力和天气合适再考虑树顶漫步。午饭后留时间取行李。",
     "eat": "在酒店或园内营业的餐厅吃午饭。",
     "transport": "从新华酒店出发，先向酒店问当天到大草原怎么走。观光小火车线路因施工调整，现场确认可乘区段。",
-    "mom_tips": "优先选择开放的平缓路段。约 15:30 回新华酒店取行李，随后下山去武隆南站。原线路调整公告：https://www.wlkst.com/wlxw/20261114/28033.html",
-    "next_transit": "新华酒店取行李后，约 16:00 下山去武隆南站",
+    "mom_tips": "优先走开放的平缓路段。约 14:30 回新华酒店取行李，建议 15:00 左右出发下山。原线路调整公告：https://www.wlkst.com/wlxw/20261114/28033.html",
+    "next_transit": "回新华酒店取行李，约 15:00 乘车下山去游客中心",
     "next_mode": "drive",
     "didi_dest": "仙女山大草原",
     "credit": "kingwill · CC BY-SA 3.0 · 仙女山森林公园风景配图，缩放显示。",
-    "hotel_transit": "高铁至武隆南，再转汽车",
-    "hotel_transit_note": "武隆南至景区约 1 小时",
+    "hotel_transit": "解放碑直通车到游客中心，再换车上山",
+    "hotel_transit_note": "返程搭乘 17:00 游客中心直通车",
     "photo_source_url": "https://commons.wikimedia.org/wiki/File:XiannuShan_Natual_Park_仙女山森林公园_-_panoramio.jpg",
     "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
@@ -642,27 +642,27 @@ const ITINERARY_STOPS = [
     "day": 7,
     "date": "12/27",
     "weekday": "周日 · Sunday",
-    "time": "17:45–19:37",
-    "title": "武隆南站 · 晚间高铁回重庆",
-    "title_en": "Wulong South → Chongqing East",
+    "time": "17:00 发车",
+    "title": "仙女山镇游客中心 · 直通车回解放碑",
+    "title_en": "Fairy Mountain Visitor Centre → Jiefangbei",
     "category": "transport",
-    "category_label": "高铁",
-    "lat": 29.29909,
-    "lng": 107.8134,
-    "elevation": "高铁",
-    "image": "images/stop_chongqing_east_train.jpg",
-    "see": "返程暂按 D3970 18:47 武隆南 → 19:37 重庆东安排，较晚备选 G3870 21:25–22:10。车票与班次以铁路 12306 为准。",
-    "eat": "可在上车前吃简餐，也可以回解放碑后吃晚餐。",
-    "transport": "完成山上观景后到新华酒店取行李，建议约 16:00 乘提前约好的车下山去武隆南站。汽车约 1 小时、直线约 20 公里，目标 17:45 左右到站。",
-    "mom_tips": "看清票面的「武隆南」。到重庆东后可打车回解放碑，车程约 45 分钟。铁路 12306：https://www.12306.cn/",
-    "next_transit": "重庆东站打车回酒店约 45 分钟",
-    "next_mode": "metro",
-    "didi_dest": "武隆南站",
-    "credit": "GUDAO · CC BY 4.0 · 重庆东站列车实拍，裁切显示，用作高铁行程配图。",
-    "hotel_transit": "高铁回重庆东，再打车回解放碑",
-    "hotel_transit_note": "车票时刻和接驳时间分别计算",
-    "photo_source_url": "https://commons.wikimedia.org/wiki/File:CR400AF-S-2421_at_Chongqingdong_Railway_Station_(Jul_2025).jpg",
-    "photo_license_url": "https://creativecommons.org/licenses/by/4.0/"
+    "category_label": "已订单程大巴",
+    "lat": 29.42036,
+    "lng": 107.76394,
+    "elevation": "仙女山镇游客中心",
+    "image": "images/stop_fairy_mountain_park.jpg",
+    "see": "乘已订的 17:00 单程直通车，从仙女山镇游客中心回重庆解放碑大轰炸遗址。抵达时间随路况而定。",
+    "eat": "上车前可以在游客中心附近买简餐，或回解放碑后吃晚饭。",
+    "transport": "14:30 左右回新华酒店取行李，建议 15:00 左右乘车下山，争取 16:15–16:30 到仙女山镇游客中心。",
+    "mom_tips": "从山上到镇上另需接驳，建议提前和酒店约车。候车点、车辆和下车点以平台当天通知为准。",
+    "next_transit": "大轰炸遗址下车后步行回酒店",
+    "next_mode": "drive",
+    "didi_dest": "仙女山镇游客中心",
+    "credit": "kingwill · CC BY-SA 3.0 · 仙女山森林公园风景配图，缩放显示。",
+    "hotel_transit": "17:00 直通车回解放碑",
+    "hotel_transit_note": "下车后从解放碑大轰炸遗址步行回酒店",
+    "photo_source_url": "https://commons.wikimedia.org/wiki/File:XiannuShan_Natual_Park_仙女山森林公园_-_panoramio.jpg",
+    "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "id": 20,
@@ -869,19 +869,19 @@ const DAYS_METADATA = [
   {
     "day": 7,
     "date": "12/27 (周日)",
-    "title": "仙女山大草原观景 · 晚间高铁返程",
-    "title_en": "Mountain Views and Return Train",
-    "area": "新华酒店 → 大草原 → 武隆南站 → 重庆东站",
+    "title": "仙女山大草原观景 · 17:00 直通车返程",
+    "title_en": "Mountain Views and Return Coach",
+    "area": "新华酒店 → 大草原 → 仙女山镇游客中心 → 解放碑",
     "stops_count": 2,
     "stop_ids": [
       18,
       19
     ],
-    "total_distance": "景区到武隆南站直线约 20 公里，汽车约 1 小时",
-    "transit_summary": "约 16:00 下山，返程高铁暂按 18:47",
+    "total_distance": "大草原到游客中心直线约 5 公里，实际为山路",
+    "transit_summary": "约 15:00 下山，17:00 从游客中心乘直通车返程",
     "intensity": "中度 · 按体力安排步行",
     "intensity_level": 2,
-    "highlight": "逛大草原和森林，取行李后下山回重庆",
+    "highlight": "逛大草原和森林，回酒店取行李，到游客中心坐直通车",
     "center": [
       29.42036,
       107.76394
@@ -945,17 +945,17 @@ const CHONGQING_REGIONS = {
       29.4678,
       107.7425
     ],
-    "distanceToDowntown": "去程直通车约 3 小时，回程高铁另需汽车接驳"
+    "distanceToDowntown": "解放碑与游客中心之间乘直通车，森林公园另需上山接驳"
   }
 };
 
 const RAIL_STATIONS = [
   { title: '重庆北站', lat: 29.6122, lng: 106.5474, note: '从解放碑打车约 20 分钟。出发前按车票确认进站位置。' },
-  { title: '重庆东站', lat: 29.4871, lng: 106.6692, tripStation: true, note: '12/27 晚间回重庆暂按此站安排。从解放碑打车约 45 分钟。' },
+  { title: '重庆东站', lat: 29.4871, lng: 106.6692, note: '从解放碑打车约 45 分钟，具体时间看路况。' },
   { title: '沙坪坝站', lat: 29.5568, lng: 106.45623, note: '沙坪坝三峡广场附近的铁路车站，具体车次看 12306。' },
   { title: '重庆西站', lat: 29.5027, lng: 106.43542, note: '从解放碑打车约 40 分钟，实际以地图路线为准。' },
-  { title: '武隆站', lat: 29.32993, lng: 107.76826, note: '武隆城区的普速铁路车站。本次高铁的票面站名是武隆南。' },
-  { title: '武隆南站', lat: 29.29909, lng: 107.8134, tripStation: true, note: '本次武隆高铁站。到仙女山度假区约 40 分钟，到森林公园约 1 小时，需换乘旅游专线或汽车。' }
+  { title: '武隆站', lat: 29.32993, lng: 107.76826, note: '武隆城区的普速铁路车站。与武隆南高铁站是两个站。' },
+  { title: '武隆南站', lat: 29.29909, lng: 107.8134, note: '武隆的高铁站，去仙女山需换乘旅游专线或汽车。' }
 ];
 
 const NEARBY_EXTRAS = [

@@ -3,7 +3,7 @@
  * Caches the guide and its local photos for repeat visits.
  */
 
-const CACHE_NAME = 'chongqing-trip-v23';
+const CACHE_NAME = 'chongqing-trip-v24';
 
 const STATIC_ASSETS = [
   './',
