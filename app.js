@@ -23,11 +23,11 @@ const state = {
 const DAY_THEMES = {
   1: '解放碑 · 火锅 · 三样子',
   2: '山城巷 · 十八梯 · 饭江湖',
-  3: '李子坝 · 大礼堂 · 观音桥',
+  3: '大足石刻一日团',
   4: '动物园 · 杨家坪 · 建川',
-  5: '长江索道 · 龙门浩 · 南滨路',
-  6: '高铁 · 公园 · 山上住宿',
-  7: '仙女山玩雪 · 晚间高铁',
+  5: '直通车 · 游客中心住宿',
+  6: '全天玩雪 · 新华酒店',
+  7: '大草原 · 晚间返程',
   8: '朝天门 · 来福士 · 送机'
 };
 
@@ -290,9 +290,9 @@ function renderAllDaysView() {
       <span>重庆全域空间矩阵</span>
       <span style="font-size:0.7rem; color:#71717a;">8天7晚 · ${ITINERARY_STOPS.length}站</span>
     </div>
-    <div class="hud-item"><span>渝中与江北</span><span class="hud-item-val">第1–3天</span></div>
-    <div class="hud-item"><span>动物园、建川与南岸</span><span class="hud-item-val">第4–5天</span></div>
-    <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第6–7天</span></div>
+    <div class="hud-item"><span>渝中</span><span class="hud-item-val">第1–2天</span></div>
+    <div class="hud-item"><span>大足、动物园与建川</span><span class="hud-item-val">第3–4天</span></div>
+    <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第5–7天</span></div>
     <div class="hud-item"><span>返程机场</span><span class="hud-item-val">第8天</span></div>
   `;
 }
@@ -1108,7 +1108,7 @@ if ('serviceWorker' in navigator) {
 
 // Global Force Clean Reload Utility to wipe old Service Worker caches
 window.forceCleanReload = function() {
-  showToast('正在清除浏览器旧缓存并载入最新 26 站数据...');
+  showToast('正在清除浏览器旧缓存并载入最新行程...');
   if ('caches' in window) {
     caches.keys().then(names => {
       Promise.all(names.map(name => caches.delete(name))).then(() => {
