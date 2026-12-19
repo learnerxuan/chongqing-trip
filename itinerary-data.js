@@ -85,7 +85,7 @@ const CONFIRMED_HOTEL = {
     "📍 绝佳黄金位置：位于解放碑CBD中心中华路1号，步行至解放碑纪念碑仅约 350 米，八一好吃街仅约 250 米。",
     "🚇 双轻轨无缝出行：附近有地铁 1 号线 / 2 号线【较场口站 10A 出口】，2号线可直达李子坝单轨与曾家岩大礼堂！",
     "🚶 十八梯就在门口：从酒店步行至十八梯上半城较场口入口仅约 200 米，下楼即可顺坡漫步老街。",
-    "🧭 按片区游览：12/23 乘直通车去仙女山，12/24 全天玩雪，12/25 乘 17:00 直通车回解放碑。大足团等待改期。",
+    "🧭 按片区游览：12/23 乘直通车去仙女山，12/24 全天玩雪，12/25 乘 17:00 直通车回解放碑。12/27 参加已确认的大足团。",
     "🧳 7晚连住大本营优势：中间去武隆仙女山滑雪度假时，大件行李箱可安心留在房间或寄存前台，全家轻装带双肩包去雪山！",
     "🚕 晚上从洪崖洞、观音桥或南滨路返回酒店，可输入“创汇首座”作打车目的地。"
   ]
@@ -111,7 +111,7 @@ const ITINERARY_STOPS = [
     "see_en": "Jiefangbei Monument, central plaza, and Chongqing's vibrant downtown commercial skyline.",
     "eat": "八一好吃街汇聚各种地道小吃：义门白家酸辣粉、好又来酸辣粉、降龙爪爪、山城小汤圆、现烤小串。",
     "eat_en": "Bayi Food Street: hot and sour noodles, traditional wontons, street skewers.",
-    "transport": "江北机场 T3 → 滴滴直达【扬际·创汇酒店】（约27公里，40分钟）。办理入住放好行李后，从酒店步行约 4 分钟（约350米）即达解放碑中心。",
+    "transport": "预计 15:10 抵达重庆。领取行李后从江北机场打车到扬际·创汇酒店，入住后再去解放碑步行街；晚餐时间随实际到店时间调整。",
     "transport_en": "Airport T3 -> Didi to Yangji Chuanghui Hotel (~27km, 40m). Check-in, walk 4m (350m) to Jiefangbei.",
     "mom_tips": "【平坦商圈·舒适适应】刚下飞机第一天不宜过度劳累。解放碑整个核心步行街全部为平坦石板路面，完全没有陡坡和上下台阶，非常适合全家长辈饭前散步适应。",
     "next_distance": "0.2 km",
@@ -386,12 +386,12 @@ const ITINERARY_STOPS = [
     "image": "images/stop_fairy_mountain_park.jpg",
     "see": "乘已订的 07:30 单程直通车，从解放碑重庆大轰炸遗址到仙女山镇游客中心。",
     "eat": "出发前买好早餐和水。",
-    "transport": "建议 07:10 左右到解放碑大轰炸遗址集合，具体候车点、车辆和上车方式以平台通知为准。",
-    "mom_tips": "参考车程约 3 小时，按路况变化。到游客中心后再去怡琪酒店。",
+    "transport": "建议 07:00 左右自行到重庆大轰炸惨案遗址候车（渝中区八一路与磁器街交叉口西 50 米）。07:30 发车。车辆信息看前一晚通知。",
+    "mom_tips": "参考车程约 3 小时，约 10:30 到仙女山镇游客中心。到站先去怡琪酒店寄存行李，再回游客中心换乘景区接驳。",
     "didi_dest": "重庆大轰炸惨案遗址",
     "credit": "kingwill · CC BY-SA 3.0 · 仙女山森林公园风景配图，缩放显示。",
     "hotel_transit": "从解放碑酒店步行去集合点",
-    "next_transit": "直通车约 3 小时到游客中心，再步行或打车到酒店",
+    "next_transit": "约 3 小时到游客中心，先寄行李，再换乘景区车",
     "next_mode": "drive",
     "photo_source_url": "https://commons.wikimedia.org/wiki/File:XiannuShan_Natual_Park_仙女山森林公园_-_panoramio.jpg",
     "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -399,21 +399,48 @@ const ITINERARY_STOPS = [
     "weekday": "周三 · Wednesday"
   },
   {
-    "id": 11,
-    "page": 11,
     "day": 3,
-    "time": "抵达后 · 住一晚",
+    "date": "12/23",
+    "weekday": "周三 · Wednesday",
+    "time": "午前起 · 先游三桥",
+    "title": "武隆天生三桥 · 龙水峡地缝备选",
+    "title_en": "Three Natural Bridges & Optional Longshuixia Gorge",
+    "category": "scenic",
+    "category_label": "景区门票已订",
+    "lat": 29.435146,
+    "lng": 107.797107,
+    "elevation": "武隆喀斯特峡谷",
+    "image": "images/stop_three_natural_bridges.png",
+    "see": "优先游天生三桥。两张景区票的日期都覆盖 23 日，票面含换乘车与电梯。三桥游完后，时间与体力足够再去龙水峡地缝。",
+    "eat": "抵达游客中心后先吃简餐或带些小食，留时间进景区。",
+    "transport": "寄放行李后返回仙女山镇游客中心，按景区指引搭乘接驳。到站先问地缝当天最后检票和换乘时间。若三桥出口观光车仍停运，需步行约 800 米到换乘点。",
+    "mom_tips": "冬季两处景区公布的开放时段均至 16:30，末班接驳与检票以当天为准。施工公告：https://www.wlkst.com/wlxw/20261008/27995.html",
+    "didi_dest": "武隆天生三桥景区",
+    "next_transit": "从景区换乘回游客中心，再回怡琪酒店",
+    "next_mode": "drive",
+    "credit": "中国新闻社 · CC BY 4.0 · 天生三桥实拍，缩放显示。",
+    "hotel_transit": "重庆直通车到仙女山游客中心，再乘景区接驳",
+    "photo_source_url": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges_CNS_2024_(1).png",
+    "photo_license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "id": 11,
+    "page": 11
+  },
+  {
+    "id": 12,
+    "page": 12,
+    "day": 3,
+    "time": "游览结束后 · 入住",
     "title": "重庆武隆怡琪酒店 · 游客中心店",
     "title_en": "Yiqi Hotel near the Visitor Centre",
     "category": "leisure",
-    "category_label": "住宿日期待确认",
+    "category_label": "已订住宿",
     "lat": 29.42036,
     "lng": 107.76394,
     "elevation": "仙女山镇游客中心附近",
     "image": "images/stop_fairy_mountain_park.jpg",
-    "see": "计划 23 日入住怡琪酒店，24 日退房。请核对改期后的酒店订单。到镇后先寄放行李，入住时间以订单为准。",
-    "eat": "午晚餐都在镇上解决。",
-    "transport": "到仙女山镇游客中心下车，再按酒店名称导航。地图标在游客中心附近，实际酒店入口以导航为准。",
+    "see": "23 日住怡琪酒店，24 日退房。抵达游客中心后可先到酒店询问寄存，游完景区再办入住。",
+    "eat": "晚上回仙女山镇吃饭。",
+    "transport": "从游客中心按酒店名导航。游完天生三桥或地缝后，按景区指引换乘回游客中心，再回酒店。地图标在游客中心附近。",
     "mom_tips": "24 日早上退房，带行李上山，先和新华酒店确认寄存与接驳。",
     "didi_dest": "重庆武隆怡琪酒店（仙女山游客中心店）",
     "credit": "kingwill · CC BY-SA 3.0 · 仙女山森林公园风景配图，缩放显示。",
@@ -426,8 +453,8 @@ const ITINERARY_STOPS = [
     "weekday": "周三 · Wednesday"
   },
   {
-    "id": 12,
-    "page": 12,
+    "id": 13,
+    "page": 13,
     "day": 4,
     "date": "12/24",
     "weekday": "周四 · Thursday",
@@ -443,7 +470,7 @@ const ITINERARY_STOPS = [
     "see": "全天留在山上玩雪。上午到雪场，午饭后继续体验当天开放的雪地项目，按体力随时休息。",
     "eat": "早餐在镇上吃，带热水和小食。",
     "transport": "从怡琪酒店退房后带行李，经游客中心乘景区车或约车上山。先向新华酒店确认寄放行李与接驳，再去雪场。",
-    "mom_tips": "雪况、雪场项目和接驳以当天公告为准。雪地项目中间留时间吃午饭和休息。",
+    "mom_tips": "雪况、雪场项目和接驳以当天公告为准。雪地项目中间留时间吃午饭和休息。 公园门票日期覆盖 24 日，滑雪项目、雪具费用和雪场开放情况请向景区确认。",
     "next_transit": "玩雪后去新华酒店入住，按实际接驳或步行路线",
     "next_mode": "drive",
     "didi_dest": "仙女山国家森林公园",
@@ -452,19 +479,19 @@ const ITINERARY_STOPS = [
     "hotel_transit_note": "从游客中心一带上山，晚上入住新华酒店"
   },
   {
-    "id": 13,
-    "page": 13,
+    "id": 14,
+    "page": 14,
     "day": 4,
     "time": "傍晚 · 住一晚",
     "title": "仙女山新华酒店 · 山上住宿",
     "title_en": "Fairy Mountain Xinhua Hotel",
     "category": "leisure",
-    "category_label": "住宿日期待确认",
+    "category_label": "已订住宿",
     "lat": 29.4678,
     "lng": 107.7425,
     "elevation": "滑雪场一带",
     "image": "images/stop_fairy_mountain_park.jpg",
-    "see": "计划 24 日玩雪后入住仙女山新华酒店，25 日退房。请核对改期后的酒店订单。次日先寄放行李，逛完山上再取。",
+    "see": "24 日玩雪后入住仙女山新华酒店，25 日退房。次日先寄放行李，逛完山上再取。",
     "eat": "晚餐在酒店或附近解决。",
     "transport": "地图标在雪场一带，导航目的地用仙女山新华酒店，以订单入口和酒店接驳说明为准。",
     "mom_tips": "24 日上山时可先问酒店能否寄放行李。25 日下山前取回。",
@@ -479,8 +506,8 @@ const ITINERARY_STOPS = [
     "weekday": "周四 · Thursday"
   },
   {
-    "id": 14,
-    "page": 14,
+    "id": 15,
+    "page": 15,
     "day": 5,
     "date": "12/25",
     "weekday": "周五 · Friday",
@@ -507,8 +534,8 @@ const ITINERARY_STOPS = [
     "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
-    "id": 15,
-    "page": 15,
+    "id": 16,
+    "page": 16,
     "day": 5,
     "date": "12/25",
     "weekday": "周五 · Friday",
@@ -535,8 +562,8 @@ const ITINERARY_STOPS = [
     "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
-    "id": 16,
-    "page": 16,
+    "id": 17,
+    "page": 17,
     "day": 6,
     "date": "12/26",
     "weekday": "周六 · Saturday",
@@ -562,8 +589,8 @@ const ITINERARY_STOPS = [
     "hotel_transit_note": "酒店楼下较场口站10A口乘2号线沿江绝景直达李子坝"
   },
   {
-    "id": 17,
-    "page": 17,
+    "id": 18,
+    "page": 18,
     "day": 6,
     "date": "12/26",
     "weekday": "周六 · Saturday",
@@ -589,8 +616,8 @@ const ITINERARY_STOPS = [
     "hotel_transit_note": "就在母城渝中区，平峰打车十来元即达"
   },
   {
-    "id": 18,
-    "page": 18,
+    "id": 19,
+    "page": 19,
     "day": 6,
     "date": "12/26",
     "weekday": "周六 · Saturday",
@@ -638,12 +665,12 @@ const ITINERARY_STOPS = [
     "day": 6,
     "date": "12/26",
     "weekday": "周六 · Saturday",
-    "id": 19,
-    "page": 19
+    "id": 20,
+    "page": 20
   },
   {
-    "id": 20,
-    "page": 20,
+    "id": 21,
+    "page": 21,
     "day": 6,
     "date": "12/26",
     "weekday": "周六 · Saturday",
@@ -674,33 +701,33 @@ const ITINERARY_STOPS = [
     "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
-    "id": 21,
-    "page": 21,
+    "id": 22,
+    "page": 22,
     "day": 7,
-    "time": "可选 · 等待改期",
-    "title": "大足石刻一日团 · 日期待确认",
+    "time": "08:18 起 · 全天",
+    "title": "大足石刻一日团 · 宝顶山、北山和石刻博物馆",
     "title_en": "Dazu Rock Carvings Guided Day Tour",
     "category": "culture",
-    "category_label": "待改期",
+    "category_label": "已订中文小团",
     "lat": 29.7495,
     "lng": 105.7952,
     "elevation": "宝顶山景区",
     "image": "images/stop_dazu_guanyin.jpg",
-    "see": "原 12 月 23 日的大足团与仙女山直通车撞期。27 日暂留作可选日期，等团方确认改期后再安排行程。预计景点为宝顶山、北山和大足石刻博物馆。",
+    "see": "27 日已确认。跟团游览宝顶山、北山和大足石刻博物馆，具体顺序与回城时间听导游安排。",
     "eat": "午餐安排先看团单或问导游。",
-    "transport": "只有收到改期确认后才跟团出发。新日期的上车时间与地点以团方通知为准。地图标在宝顶山景区。",
+    "transport": "订单显示 08:18 在扬际·创汇酒店（重庆解放碑步行街店）上车。留意当天的司机或导游通知。地图标在宝顶山景区。",
     "mom_tips": "带上预订时使用的证件。是否含景区门票及馆内安排以团单为准。",
     "didi_dest": "大足石刻宝顶山景区",
     "credit": "大足石刻景区配图",
-    "hotel_transit": "跟团接送日期待确认",
+    "hotel_transit": "08:18 解放碑酒店上车",
     "next_transit": "跟团回重庆主城",
     "next_mode": "drive",
     "date": "12/27",
     "weekday": "周日 · Sunday"
   },
   {
-    "id": 22,
-    "page": 22,
+    "id": 23,
+    "page": 23,
     "day": 8,
     "date": "12/28",
     "weekday": "周一 · Monday",
@@ -730,12 +757,12 @@ const ITINERARY_STOPS = [
     "hotel_transit_note": "重庆两江交汇城市地标，全程电梯平地，舒适观景后顺路直奔机场"
   },
   {
-    "id": 23,
-    "page": 23,
+    "id": 24,
+    "page": 24,
     "day": 8,
     "date": "12/28",
     "weekday": "周一 · Monday",
-    "time": "14:30–15:30",
+    "time": "14:15–14:30 出发 · 18:30 起飞",
     "title": "返回江北机场 T3 航站楼",
     "title_en": "Chongqing Jiangbei Airport T3 Departure",
     "category": "transport",
@@ -748,9 +775,9 @@ const ITINERARY_STOPS = [
     "see_en": "Conclude the trip and check in for international flight at modern Terminal 3.",
     "eat": "T3航站楼候机区内餐饮设施完备，按需用餐，有温和的面食、汉堡快餐与星巴克咖啡。",
     "eat_en": "Airport concourse dining and refreshments before departure.",
-    "transport": "酒店中午退房并寄存行李，下午约14:30乘坐滴滴专车直达江北国际机场 T3 出发层（约27公里，平峰车程约40-50分钟）。建议在航班起飞前 3 小时准时抵达机场。",
+    "transport": "午后回酒店取行李，建议 14:15–14:30 从市区出发去江北机场，目标 15:30 左右到。18:30 起飞，航站楼和航空公司的值机截止时间以机票为准。",
     "transport_en": "Hotel -> Didi/Taxi direct to Jiangbei Airport T3 (~27km, 45m). Arrive 3h before international flight.",
-    "mom_tips": "【国际航班预留3小时·爱心服务】国际航班出境流程包含大件托运、海关健康检查、边检及安检，预留3小时非常充裕不慌乱。江北T3航站楼面积巨大，登机口距离较远；如果在值机时同行长辈腿脚疲劳，可在值机柜台免费向地勤人员申请“爱心轮椅服务”，有专人推行过安检直达登机口，尊享无忧乘机体验！祝全家返程平安喜乐，旅途圆满！",
+    "mom_tips": "出发前核对机票上的航站楼。市区车程受路况影响，按实时导航预留托运、安检和出境时间。",
     "next_distance": "旅途圆满结束！",
     "next_transit": "国际航班平安起飞",
     "next_mode": "flight",
@@ -815,19 +842,20 @@ const DAYS_METADATA = [
   {
     "day": 3,
     "date": "12/23 (周三)",
-    "title": "解放碑直通车 · 仙女山游客中心住宿",
+    "title": "武隆天生三桥 · 夜宿仙女山镇",
     "title_en": "Coach to Fairy Mountain Town",
-    "area": "解放碑 → 仙女山镇游客中心 → 怡琪酒店",
-    "stops_count": 2,
+    "area": "解放碑 → 仙女山游客中心 → 天生三桥 → 怡琪酒店",
+    "stops_count": 3,
     "stop_ids": [
       10,
-      11
+      11,
+      12
     ],
     "total_distance": "直通车约 3 小时，以路况为准",
-    "transit_summary": "07:30 大轰炸遗址上车，游客中心下车",
+    "transit_summary": "07:30 大轰炸遗址上车，约 3 小时到游客中心，再乘景区接驳",
     "intensity": "轻度 · 直通车与休息",
     "intensity_level": 1,
-    "highlight": "白天抵达仙女山镇，夜宿怡琪酒店（新日期待核对）",
+    "highlight": "先玩天生三桥，地缝看时间与体力，晚上住怡琪酒店",
     "center": [
       29.42036,
       107.76394
@@ -842,14 +870,14 @@ const DAYS_METADATA = [
     "area": "怡琪酒店 → 山上雪场 → 新华酒店",
     "stops_count": 2,
     "stop_ids": [
-      12,
-      13
+      13,
+      14
     ],
     "total_distance": "游客中心转景区车或约车上山",
     "transit_summary": "退房带行李上山，玩雪后住新华酒店",
     "intensity": "中度 · 按体力安排步行",
     "intensity_level": 2,
-    "highlight": "周四全天玩雪，夜宿新华酒店（新日期待核对）",
+    "highlight": "全天留给仙女山玩雪，夜宿已订的新华酒店",
     "center": [
       29.4678,
       107.7425
@@ -864,8 +892,8 @@ const DAYS_METADATA = [
     "area": "新华酒店 → 大草原 → 仙女山镇游客中心 → 解放碑",
     "stops_count": 2,
     "stop_ids": [
-      14,
-      15
+      15,
+      16
     ],
     "total_distance": "大草原到游客中心直线约 5 公里，实际为山路",
     "transit_summary": "约 15:00 下山，17:00 从游客中心乘直通车返程",
@@ -886,11 +914,11 @@ const DAYS_METADATA = [
     "area": "李子坝 → 曾家岩 → 观音桥",
     "stops_count": 5,
     "stop_ids": [
-      16,
       17,
       18,
       19,
-      20
+      20,
+      21
     ],
     "total_distance": "2号线串联两站，傍晚过一次嘉陵江",
     "transit_summary": "李子坝乘2号线到曾家岩，约15:30从曾家岩打车去大融城",
@@ -906,18 +934,18 @@ const DAYS_METADATA = [
   {
     "day": 7,
     "date": "12/27 (周日)",
-    "title": "大足石刻备选 · 等待改期确认",
-    "title_en": "Dazu Tour Option — Date Pending",
-    "area": "大足石刻（可选）",
+    "title": "大足石刻一日团 · 08:18 酒店接送",
+    "title_en": "Dazu Rock Carvings Guided Tour",
+    "area": "解放碑酒店 → 大足石刻 → 重庆市区",
     "stops_count": 1,
     "stop_ids": [
-      21
+      22
     ],
-    "total_distance": "以改期后的团单为准",
-    "transit_summary": "原 23 日大足团与仙女山去程冲突，等待团方确认新日期",
+    "total_distance": "跟团接送，路程按当日团车路线",
+    "transit_summary": "08:18 扬际·创汇酒店上车，实际接送以导游通知为准",
     "intensity": "中度 · 按体力安排步行",
     "intensity_level": 2,
-    "highlight": "27 日暂留空档，可用于改期后的大足团",
+    "highlight": "已确认 27 日，游宝顶山、北山和石刻博物馆",
     "center": [
       29.7495,
       105.7952
@@ -932,14 +960,14 @@ const DAYS_METADATA = [
     "area": "朝天门两江交汇 → 江北机场 (Chaotianmen to Airport)",
     "stops_count": 2,
     "stop_ids": [
-      22,
-      23
+      23,
+      24
     ],
     "total_distance": "朝天门游览 + 送机高速 ~27 km",
-    "transit_summary": "滴滴8分钟直达朝天门 + 室内直梯观景 + 滴滴直达T3(35-40分钟)",
+    "transit_summary": "午后取行李，14:15–14:30 去机场，18:30 起飞",
     "intensity": "极轻松 (无障碍电梯·告别手信购物)",
     "intensity_level": 1,
-    "highlight": "告别手信购物！在朝天门俯瞰长江嘉陵江清浊交汇奇观，来福士全室内平层无障碍观景，惬意午餐后直奔T3",
+    "highlight": "上午朝天门与来福士，午后取行李去机场",
     "center": [
       29.5667,
       106.5866
@@ -968,7 +996,7 @@ const CHONGQING_REGIONS = {
     "distanceToDowntown": "约 27 km (滴滴约 40-50 分钟)"
   },
   "dazu": {
-    "name": "大足石刻（日期待确认）",
+    "name": "大足石刻（12/27 跟团）",
     "coords": [
       29.7495,
       105.7952

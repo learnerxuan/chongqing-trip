@@ -3,7 +3,7 @@
  * Caches the guide and its local photos for repeat visits.
  */
 
-const CACHE_NAME = 'chongqing-trip-v26';
+const CACHE_NAME = 'chongqing-trip-v27';
 
 const STATIC_ASSETS = [
   './',
@@ -53,7 +53,8 @@ const STATIC_ASSETS = [
   './images/stop_yangjiaping.jpg',
   './images/stop_jianchuan_museum.jpg',
   './images/stop_chongqing_east_train.jpg',
-  './images/stop_fairy_mountain_park.jpg'
+  './images/stop_fairy_mountain_park.jpg',
+  './images/stop_three_natural_bridges.png'
 ];
 
 self.addEventListener('install', event => {
