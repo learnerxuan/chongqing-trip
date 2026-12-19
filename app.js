@@ -23,11 +23,11 @@ const state = {
 const DAY_THEMES = {
   1: '解放碑 · 火锅 · 三样子',
   2: '山城巷 · 十八梯 · 饭江湖',
-  3: '大足石刻一日团',
-  4: '动物园 · 杨家坪 · 建川',
-  5: '直通车 · 游客中心住宿',
-  6: '全天玩雪 · 新华酒店',
-  7: '大草原 · 17:00 大巴',
+  3: '直通车 · 游客中心住宿',
+  4: '全天玩雪 · 新华酒店',
+  5: '大草原 · 17:00 大巴',
+  6: '动物园 · 杨家坪 · 建川',
+  7: '大足石刻待改期',
   8: '朝天门 · 来福士 · 送机'
 };
 
@@ -291,8 +291,8 @@ function renderAllDaysView() {
       <span style="font-size:0.7rem; color:#71717a;">8天7晚 · ${ITINERARY_STOPS.length}站</span>
     </div>
     <div class="hud-item"><span>渝中</span><span class="hud-item-val">第1–2天</span></div>
-    <div class="hud-item"><span>大足、动物园与建川</span><span class="hud-item-val">第3–4天</span></div>
-    <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第5–7天</span></div>
+    <div class="hud-item"><span>动物园、建川 · 大足待定</span><span class="hud-item-val">第6–7天</span></div>
+    <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第3–5天</span></div>
     <div class="hud-item"><span>返程机场</span><span class="hud-item-val">第8天</span></div>
   `;
 }
