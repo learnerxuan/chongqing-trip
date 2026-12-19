@@ -24,7 +24,7 @@
 
   <script>
     // Refresh cached itinerary assets after route updates.
-    const APP_BUILD_VER = '20261214_day3_day6_route_v1';
+    const APP_BUILD_VER = '202612_wulong_mountain_v2';
     if (localStorage.getItem('cq_trip_build') !== APP_BUILD_VER) {
       localStorage.setItem('cq_trip_build', APP_BUILD_VER);
       if ('caches' in window) {
@@ -176,7 +176,7 @@
       <div class="nearby-head">
         <div class="nearby-eyebrow">行程备选</div>
         <h2>附近有什么</h2>
-        <p>根据当前位置或选中的站点，查看附近的景点与美食。距离为直线距离，出行请打开导航确认路线。</p>
+        <p>根据当前位置或选中的站点，查看附近的景点、美食与火车站。距离为直线距离，出行时间请以地图路线为准。</p>
       </div>
       <div class="nearby-tools">
         <button type="button" id="btnNearbyLocate">用我的位置</button>
@@ -188,6 +188,7 @@
         <button type="button" class="active" data-nearby-filter="all">全部</button>
         <button type="button" data-nearby-filter="scenic">景点</button>
         <button type="button" data-nearby-filter="food">美食</button>
+        <button type="button" data-nearby-filter="rail">火车站</button>
       </div>
       <div class="nearby-results" id="nearbyResults"></div>
     </section>
@@ -359,9 +360,9 @@
       </div>
       <div class="modal-sheet-content care-guide">
         <p>山城巷、十八梯、龙门浩和下浩里有坡道或台阶。根据长辈体力随时缩短路线，不把“走完全程”当目标。</p>
-        <p>重庆动物园留半天，优先看熊猫馆；园内有坡，周六可能较拥挤。</p>
-        <p>第3天李子坝站改造可能影响出入口，按现场指示去观景平台；第6天建川博物馆09:00–17:30开放，17:00停止入馆，出发前核对临时公告。</p>
-        <p>仙女山住宿与雪场开放情况在出发前确认。雪地活动按当天条件和个人体力决定。</p>
+        <p>重庆动物园留半天，优先看熊猫馆；园内有坡，早到可以留出排队时间。</p>
+        <p>第3天李子坝站改造可能影响出入口，按现场指示去观景平台；第4天建川博物馆09:00–17:30开放，17:00停止入馆，出发前核对临时公告。</p>
+        <p>12月26日先逛公园，再上山住滑雪场附近，27日从山上住宿出发玩雪，晚上从武隆南坐高铁回重庆东。行前核对车票、景区开放与接驳。</p>
         <p>长江索道、博物馆、餐馆的开放与预约要求可能变化，出行前核对官方信息。</p>
         <p>返程日先处理酒店退房与行李，再去朝天门；机场出发时间按实际航班倒推。</p>
       </div>

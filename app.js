@@ -24,10 +24,10 @@ const DAY_THEMES = {
   1: '解放碑 · 火锅 · 三样子',
   2: '山城巷 · 十八梯 · 饭江湖',
   3: '李子坝 · 大礼堂 · 观音桥',
-  4: '仙女山滑雪 (东195km)',
-  5: '雾凇雪原 · 肥肠鸡',
-  6: '动物园 · 杨家坪 · 建川',
-  7: '长江索道 · 龙门浩 · 南滨路',
+  4: '动物园 · 杨家坪 · 建川',
+  5: '长江索道 · 龙门浩 · 南滨路',
+  6: '高铁 · 公园 · 山上住宿',
+  7: '仙女山玩雪 · 晚间高铁',
   8: '朝天门 · 来福士 · 送机'
 };
 
@@ -291,8 +291,8 @@ function renderAllDaysView() {
       <span style="font-size:0.7rem; color:#71717a;">8天7晚 · ${ITINERARY_STOPS.length}站</span>
     </div>
     <div class="hud-item"><span>渝中与江北</span><span class="hud-item-val">第1–3天</span></div>
-    <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第4–5天</span></div>
-    <div class="hud-item"><span>动物园、建川与南岸</span><span class="hud-item-val">第6–7天</span></div>
+    <div class="hud-item"><span>动物园、建川与南岸</span><span class="hud-item-val">第4–5天</span></div>
+    <div class="hud-item"><span>武隆仙女山</span><span class="hud-item-val">第6–7天</span></div>
     <div class="hud-item"><span>返程机场</span><span class="hud-item-val">第8天</span></div>
   `;
 }
@@ -952,7 +952,10 @@ function renderNearby() {
     : state.nearbyOrigin === 'selected' && selected ? selected : CONFIRMED_HOTEL;
   const originName = state.nearbyOrigin === 'gps' && state.userCoords ? '当前位置'
     : state.nearbyOrigin === 'selected' && selected ? selected.title : '大本营酒店';
-  document.getElementById('nearbyOrigin').innerText = `以${originName}为中心 · 只显示约 5 公里内的已收录地点`;
+  const showingRail = state.nearbyFilter === 'rail';
+  document.getElementById('nearbyOrigin').innerText = showingRail
+    ? `以${originName}为中心 · 显示 30 公里内已收录的火车站`
+    : `以${originName}为中心 · 只显示约 5 公里内的已收录地点`;
   document.querySelectorAll('[data-nearby-filter]').forEach(btn => btn.classList.toggle('active', btn.dataset.nearbyFilter === state.nearbyFilter));
   document.getElementById('btnNearbyHotel')?.classList.toggle('active', state.nearbyOrigin === 'hotel');
   document.getElementById('btnNearbySelected')?.classList.toggle('active', state.nearbyOrigin === 'selected');
@@ -961,26 +964,47 @@ function renderNearby() {
     ...ITINERARY_STOPS.map(s => ({ ...s, planned: true })),
     ...(typeof NEARBY_EXTRAS === 'undefined' ? [] : NEARBY_EXTRAS.map(s => ({ ...s, planned: false })))
   ];
-  const results = points.map(point => ({ point, distance: distanceKm(origin, point) }))
-    .filter(({ point, distance }) => distance >= 0.08 && distance <= 5 && (state.nearbyFilter === 'all' || (state.nearbyFilter === 'food' ? point.category === 'food' : point.category !== 'food')))
-    .sort((a, b) => a.distance - b.distance).slice(0, 12);
+  const candidates = showingRail ? RAIL_STATIONS : points;
+  const results = candidates.map(point => ({ point, distance: distanceKm(origin, point) }))
+    .filter(({ point, distance }) => showingRail ? distance <= 30 : (
+      distance >= 0.08 && distance <= 5 &&
+      (state.nearbyFilter === 'all' || (state.nearbyFilter === 'food' ? point.category === 'food' : point.category !== 'food'))
+    ))
+    .sort((a, b) => a.distance - b.distance).slice(0, showingRail ? 4 : 12);
   const container = document.getElementById('nearbyResults');
   container.replaceChildren();
   if (!results.length) {
-    container.innerHTML = '<p class="nearby-empty">5 公里内没有已收录的这一类地点。可以换一个分类或选择其他中心点。</p>';
+    container.innerHTML = showingRail
+      ? '<p class="nearby-empty">30 公里内没有已收录的火车站。可以改用酒店或选中的行程站点。</p>'
+      : '<p class="nearby-empty">5 公里内没有已收录的这一类地点。可以换一个分类或选择其他中心点。</p>';
     return;
   }
   results.forEach(({ point, distance }) => {
     const card = document.createElement('article');
     card.className = 'nearby-card';
     const type = point.category === 'food' ? '美食' : '景点';
-    card.innerHTML = `<div class="nearby-card-top"><span>${type} · ${point.planned ? '行程内' : '备选'}</span><strong>直线 ${formatDistance(distance)}</strong></div><h3></h3><p></p><div class="nearby-card-actions"></div>`;
+    const label = showingRail ? (point.tripStation ? '火车站 · 本次高铁' : '火车站') : type + (point.planned ? ' · 行程内' : ' · 备选');
+    card.innerHTML = `<div class="nearby-card-top"><span>${label}</span><strong>直线 ${formatDistance(distance)}</strong></div><h3></h3><p></p><div class="nearby-card-actions"></div>`;
     card.querySelector('h3').textContent = point.title;
     card.querySelector('p').textContent = point.note || (point.planned ? `${point.date} 行程站点 · ${point.time}` : '可作为临时替代地点');
     const actions = card.querySelector('.nearby-card-actions');
     const nav = document.createElement('a');
-    nav.textContent = '打开地图搜索';
-    nav.href = `https://uri.amap.com/search?keyword=${encodeURIComponent(point.didi_dest || point.title)}`;
+    if (showingRail) {
+      const route = new URLSearchParams({
+        origin: `latlng:${origin.lat},${origin.lng}|name:${originName}`,
+        destination: point.title,
+        region: '重庆',
+        coord_type: 'wgs84',
+        mode: 'driving',
+        output: 'html',
+        src: 'chongqing-trip'
+      });
+      nav.textContent = '查看驾车距离和时间';
+      nav.href = `https://api.map.baidu.com/direction?${route}`;
+    } else {
+      nav.textContent = '打开地图搜索';
+      nav.href = `https://uri.amap.com/search?keyword=${encodeURIComponent(point.didi_dest || point.title)}`;
+    }
     nav.target = '_blank';
     nav.rel = 'noopener noreferrer';
     actions.appendChild(nav);
